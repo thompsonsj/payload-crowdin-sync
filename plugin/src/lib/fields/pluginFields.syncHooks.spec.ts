@@ -60,6 +60,29 @@ describe('pluginFields - Payload virtual fields', () => {
   it('sets virtual: true on crowdinArticleDirectory', () => {
     expect(getField('crowdinArticleDirectory').virtual).toBe(true);
   });
+
+  it('keeps virtual: true when tabbedUI wraps the fields in a Crowdin tab', () => {
+    const fields = pluginCollectionOrGlobalFields({
+      fields: [{ name: 'title', type: 'text' }],
+      pluginOptions: { ...pluginOptions, tabbedUI: true },
+    });
+    const crowdinTab = (fields[0] as { tabs: { label: string; fields: any[] }[] }).tabs.find(
+      (tab) => tab.label === 'Crowdin',
+    );
+    expect(crowdinTab).toBeTruthy();
+    expect(crowdinTab?.fields.find((field) => field.name === 'syncTranslations')?.virtual).toBe(
+      true,
+    );
+    expect(crowdinTab?.fields.find((field) => field.name === 'syncAllTranslations')?.virtual).toBe(
+      true,
+    );
+    expect(
+      crowdinTab?.fields.find((field) => field.name === 'crowdinArticleDirectory')?.virtual,
+    ).toBe(true);
+    expect(
+      crowdinTab?.fields.find((field) => field.name === 'syncTranslations')?.admin.readOnly,
+    ).toBe(false);
+  });
 });
 
 describe('pluginFields - sync checkbox visibility', () => {
