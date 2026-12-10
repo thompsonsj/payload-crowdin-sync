@@ -65,7 +65,7 @@ All other supported fields are compiled into a single `fields.json` file per doc
 
 ## How the database is modified
 
-Three new collections are created.
+Plugin data stays in three collections. Documents in your own collections are not given extra stored fields.
 
 - `crowdin-collection-directories`
 - `crowdin-article-directories`

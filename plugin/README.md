@@ -52,7 +52,9 @@ export default buildConfig({
 });
 ```
 
-The plugin adds three collections to your database (`crowdin-files`, `crowdin-article-directories` and `crowdin-collection-directories`) It also adds **Sync translations** and **Sync all translations** checkboxes to each enabled document, which appear after its first upload to Crowdin.
+The plugin adds three collections (`crowdin-files`, `crowdin-article-directories` and `crowdin-collection-directories`). Plugin data stays there. Your documents are not given extra stored fields.
+
+**Sync translations** and **Sync all translations** are virtual checkboxes on each enabled document. They appear after the first upload to Crowdin and are not written to the database.
 
 ## Documentation
 

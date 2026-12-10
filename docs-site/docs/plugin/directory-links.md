@@ -5,7 +5,7 @@ description: How the plugin's Crowdin collections link back to your localized co
 
 # How documents link to Crowdin directories
 
-The plugin keeps a record of every folder and file it creates on Crowdin, in three collections of its own. This page explains how those records link back to your collection documents and globals, how the plugin finds the right record for a document, and how earlier versions did it.
+The plugin keeps a record of every folder and file it creates on Crowdin, in three collections of its own. Plugin data stays there; your documents are not given extra stored fields. This page explains how those records link back to your collection documents and globals, how the plugin finds the right record for a document, and how earlier versions did it.
 
 ## The collections
 
