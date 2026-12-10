@@ -52,7 +52,7 @@ A root directory records which document it belongs to in two ways:
 
 The direct link is the reliable one. Names repeat across collections: on SQL databases, post `5` and page `5` both have a directory named `5`. So a name only identifies a document together with its collection folder.
 
-Your documents never store anything. Enabled collections and globals get a `crowdinArticleDirectory` relationship field, but it is virtual: the plugin removes it before saving and looks the directory up whenever the document is read.
+Your documents never store anything. Enabled collections and globals get a `crowdinArticleDirectory` relationship field with `virtual: true`. The plugin looks the directory up whenever the document is read.
 
 ### Creating the directory
 

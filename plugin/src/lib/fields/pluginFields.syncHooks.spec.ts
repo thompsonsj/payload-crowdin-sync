@@ -25,10 +25,15 @@ const pluginOptions = {
 
 type SyncFieldName = 'syncTranslations' | 'syncAllTranslations';
 
-const getHooks = (name: SyncFieldName) => {
+const getField = (name: SyncFieldName | 'crowdinArticleDirectory') => {
   const fields = pluginCollectionOrGlobalFields({ fields: [], pluginOptions });
   const field = fields.find((f) => (f as any).name === name) as any;
   expect(field).toBeTruthy();
+  return field;
+};
+
+const getHooks = (name: SyncFieldName) => {
+  const field = getField(name);
   const beforeChange = field.hooks.beforeChange[0] as (args: any) => unknown;
   const afterChange = field.hooks.afterChange[0] as (
     args: any,
@@ -39,6 +44,22 @@ const getHooks = (name: SyncFieldName) => {
 const makeReq = (locale = 'de_DE') => ({
   locale,
   payload: { jobs: { queue: vi.fn() } },
+});
+
+describe('pluginFields - Payload virtual fields', () => {
+  it('sets virtual: true on the sync checkboxes so they never get a database column', () => {
+    expect(getField('syncTranslations').virtual).toBe(true);
+    expect(getField('syncAllTranslations').virtual).toBe(true);
+  });
+
+  it('keeps the sync checkboxes editable: Payload defaults virtual fields to readOnly', () => {
+    expect(getField('syncTranslations').admin.readOnly).toBe(false);
+    expect(getField('syncAllTranslations').admin.readOnly).toBe(false);
+  });
+
+  it('sets virtual: true on crowdinArticleDirectory', () => {
+    expect(getField('crowdinArticleDirectory').virtual).toBe(true);
+  });
 });
 
 describe('pluginFields - sync checkbox visibility', () => {
@@ -277,7 +298,7 @@ describe('pluginFields - sync translation hooks', () => {
       expect(siblingData.syncTranslations).toBeUndefined();
     });
 
-    it('does nothing when triggerAfterChange is false', async () => {
+    it('clears the checkbox when triggerAfterChange is false, without storing a sync request', async () => {
       const context: Record<string, unknown> = { triggerAfterChange: false };
       const siblingData = {
         syncTranslations: true,
@@ -287,7 +308,7 @@ describe('pluginFields - sync translation hooks', () => {
       await beforeChange({ context, req: makeReq(), siblingData });
 
       expect(context).toEqual({ triggerAfterChange: false });
-      expect(siblingData.syncTranslations).toBe(true);
+      expect(siblingData.syncTranslations).toBeUndefined();
     });
   });
 
@@ -339,7 +360,7 @@ describe('pluginFields - sync translation hooks', () => {
       expect(siblingData.syncAllTranslations).toBeUndefined();
     });
 
-    it('does nothing when triggerAfterChange is false', async () => {
+    it('clears the checkbox when triggerAfterChange is false, without storing a sync request', async () => {
       const context: Record<string, unknown> = { triggerAfterChange: false };
       const siblingData = {
         syncAllTranslations: true,
@@ -349,7 +370,7 @@ describe('pluginFields - sync translation hooks', () => {
       await beforeChange({ context, req: makeReq(), siblingData });
 
       expect(context).toEqual({ triggerAfterChange: false });
-      expect(siblingData.syncAllTranslations).toBe(true);
+      expect(siblingData.syncAllTranslations).toBeUndefined();
     });
   });
 

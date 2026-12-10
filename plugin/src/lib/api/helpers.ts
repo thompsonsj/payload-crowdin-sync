@@ -101,8 +101,9 @@ export async function findRootArticleDirectoryPolymorphic({
 /**
  * Resolve the directory held in a document's `crowdinArticleDirectory` field.
  *
- * The field is virtual: its `beforeChange` hook stops it being stored, and its
- * `afterRead` hook fills it in with a directory lookup. So documents read
+ * The field is virtual (`virtual: true`): Payload does not give it a database
+ * column. Its `beforeChange` hook also removes it from the write payload, and
+ * its `afterRead` hook fills it in with a directory lookup. So documents read
  * through Payload usually carry the resolved directory already, and using it
  * saves the queries below. A string id only appears in raw data, or on
  * documents stored by versions that saved the field. Returns `undefined` if

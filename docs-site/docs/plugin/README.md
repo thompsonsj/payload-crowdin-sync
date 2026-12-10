@@ -66,7 +66,7 @@ Plugin data lives in three collections. Your own collections are not given extra
 - `crowdin-article-directories`
 - `crowdin-collection-directories`
 
-Enabled documents also get these virtual fields, which are not stored:
+Enabled documents also get these Payload virtual fields (`virtual: true`), so they never get a database column:
 
 - `syncTranslations` and `syncAllTranslations` checkboxes, which load translations on save (see [virtual fields](#virtual-fields)).
 - `crowdinArticleDirectory`, a relationship to the document's Crowdin folder, looked up when the document is read.
@@ -418,7 +418,7 @@ To load translations into Payload CMS, use either:
 
 #### Virtual fields
 
-The checkboxes are virtual: they are not stored on your documents. Plugin data stays in the three `crowdin-*` collections.
+The checkboxes use Payload's `virtual: true`, so they never get a database column. Plugin data stays in the three `crowdin-*` collections.
 
 When in a locale other than the source locale:
 

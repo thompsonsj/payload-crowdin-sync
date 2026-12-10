@@ -73,7 +73,7 @@ Plugin data stays in three collections. Documents in your own collections are no
 
 Each root `crowdin-article-directories` document links back to its Payload document, with the polymorphic `collectionDocument` field for collections or the `globalSlug` field for globals. Directories created by earlier versions may not have these links. The plugin only finds those if you set [`legacyArticleDirectoryLookup`](./README.md#legacyarticledirectorylookup) or run the backfill below.
 
-Enabled documents get a `crowdinArticleDirectory` relationship field. It isn't stored: the plugin looks up the matching `crowdin-article-directories` document when your document is read.
+Enabled documents get a `crowdinArticleDirectory` relationship field with `virtual: true`. The plugin looks up the matching `crowdin-article-directories` document when your document is read.
 
 ### Upgrading from older versions
 

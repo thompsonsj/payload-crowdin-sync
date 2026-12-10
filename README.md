@@ -14,7 +14,7 @@ Nested Payload documents, including blocks embedded in Lexical rich text, become
 - **Only translatable fields.** Numbers, selects, dates, uploads and relationships stay in Payload. You can exclude individual text fields (slugs, for example) so translators never see them.
 - **Tidy Crowdin projects.** Each collection gets a folder, and each document gets a subfolder. File count is kept down: one `fields.json` plus HTML for rich text. Blocks inside a Lexical field get their own nested folders.
 - **Translations back in one click.** Tick a checkbox in the admin panel to load translations for one locale or all of them, as a draft or published. You can also review changes first over REST, or run the sync as a Payload job.
-- **Plugin data stays in three collections.** Records live in `crowdin-files`, `crowdin-article-directories` and `crowdin-collection-directories`. The sync checkboxes are virtual fields and are not stored on your documents.
+- **Plugin data stays in three collections.** Records live in `crowdin-files`, `crowdin-article-directories` and `crowdin-collection-directories`. The sync checkboxes are Payload virtual fields (`virtual: true`) and never get a column on your documents.
 - **Safe updates.** A translation that is missing a required field isn't applied, and validation errors are reported.
 - **Self-healing.** If files or folders are deleted in Crowdin, the plugin removes its stale records and creates them again on the next save.
 - **Fine-grained control.** Enable collections conditionally based on document data, and exclude individual fields from Crowdin.

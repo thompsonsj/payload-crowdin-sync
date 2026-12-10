@@ -47,15 +47,17 @@ const getSyncRequest = (
 export const createSyncBeforeChangeHook =
   (mode: SyncMode, pluginOptions: PluginOptions): FieldHook =>
   async ({ context, req, siblingData }) => {
+    const fieldName = syncFieldNames[mode];
+    const requested = siblingData[fieldName];
+    siblingData[fieldName] = undefined;
     if (context.triggerAfterChange === false) {
       return;
     }
-    const fieldName = syncFieldNames[mode];
     const articleDirectoryId = getRelationshipId(
       siblingData['crowdinArticleDirectory'],
     );
     if (
-      siblingData[fieldName] &&
+      requested &&
       articleDirectoryId !== undefined &&
       articleDirectoryId !== ''
     ) {
@@ -71,7 +73,6 @@ export const createSyncBeforeChangeHook =
       }
       context[fieldName] = true;
     }
-    siblingData[fieldName] = undefined;
   };
 
 /**

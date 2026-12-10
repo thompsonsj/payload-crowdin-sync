@@ -54,7 +54,7 @@ export default buildConfig({
 
 The plugin adds three collections (`crowdin-files`, `crowdin-article-directories` and `crowdin-collection-directories`). Plugin data stays there. Your documents are not given extra stored fields.
 
-**Sync translations** and **Sync all translations** are virtual checkboxes on each enabled document. They appear after the first upload to Crowdin and are not written to the database.
+**Sync translations** and **Sync all translations** are Payload virtual fields (`virtual: true`) on each enabled document. They appear after the first upload to Crowdin and never get a database column.
 
 ## Documentation
 
