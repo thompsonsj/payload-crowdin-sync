@@ -86,7 +86,7 @@ const result = await backfillArticleDirectoryPolymorphicLinks(payload);
 // { collectionDocumentsUpdated: number, globalsUpdated: number }
 ```
 
-The backfill first copies links from any stored `crowdinArticleDirectory` values. It then links the remaining directories by `name` within their collection's directory. It skips directories whose document no longer exists, directories for collections or globals no longer in your config, and duplicates for a document that already has a linked directory. It is safe to run more than once.
+The backfill first copies links from any stored `crowdinArticleDirectory` values, if that field is still in the database. On current plugin versions it is virtual, so this step is skipped. It then links the remaining directories by `name` within their collection's directory. It skips directories whose document no longer exists, directories for collections or globals no longer in your config, and duplicates for a document that already has a linked directory. It is safe to run more than once.
 
 After the backfill, the stored `crowdinArticleDirectory` values are no longer needed, and you can leave `legacyArticleDirectoryLookup` off (the default).
 

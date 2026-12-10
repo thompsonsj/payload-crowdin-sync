@@ -1,10 +1,37 @@
-import type { CollectionSlug, GlobalSlug, Payload, PayloadRequest } from 'payload';
+import type {
+  CollectionSlug,
+  Field,
+  GlobalSlug,
+  Payload,
+  PayloadRequest,
+} from 'payload';
+import { QueryError } from 'payload';
 import {
   ensureArticleDirectoryPolymorphicLink,
   findRootArticleDirectoryPolymorphic,
 } from '../api/helpers.js';
 import { containsLocalizedFields } from '../utilities/index.js';
 import type { CrowdinArticleDirectory } from '../payload-types.js';
+
+const crowdinArticleDirectoryIsVirtual = (fields: Field[]): boolean => {
+  for (const field of fields) {
+    if ('name' in field && field.name === 'crowdinArticleDirectory') {
+      return Boolean('virtual' in field && field.virtual);
+    }
+    if (field.type === 'tabs') {
+      for (const tab of field.tabs) {
+        if (crowdinArticleDirectoryIsVirtual(tab.fields)) {
+          return true;
+        }
+      }
+    } else if ('fields' in field && Array.isArray(field.fields)) {
+      if (crowdinArticleDirectoryIsVirtual(field.fields)) {
+        return true;
+      }
+    }
+  }
+  return false;
+};
 
 export type BackfillArticleDirectoryLinksResult = {
   collectionDocumentsUpdated: number;
@@ -49,23 +76,36 @@ export async function backfillArticleDirectoryPolymorphicLinks(
     }
 
     const slug = collection.slug as CollectionSlug;
+    if (crowdinArticleDirectoryIsVirtual(collection.fields)) {
+      continue;
+    }
     let page = 1;
     const limit = 100;
 
     for (;;) {
-      const batch = await payload.find({
-        collection: slug,
-        where: {
-          crowdinArticleDirectory: {
-            not_equals: null,
+      let batch;
+      try {
+        batch = await payload.find({
+          collection: slug,
+          where: {
+            crowdinArticleDirectory: {
+              not_equals: null,
+            },
           },
-        },
-        depth: 0,
-        limit,
-        page,
-        req,
-        overrideAccess: true,
-      });
+          depth: 0,
+          limit,
+          page,
+          req,
+          overrideAccess: true,
+        });
+      } catch (error) {
+        // Payload rejects queries on virtual fields. Fall through to the
+        // name-based pass, which does not read this path.
+        if (error instanceof QueryError) {
+          break;
+        }
+        throw error;
+      }
 
       if (batch.docs.length === 0) {
         break;

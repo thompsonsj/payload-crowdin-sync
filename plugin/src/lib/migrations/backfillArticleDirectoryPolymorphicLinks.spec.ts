@@ -63,6 +63,48 @@ describe('backfillArticleDirectoryPolymorphicLinks', () => {
     );
   });
 
+  it('does not query crowdinArticleDirectory when the field is virtual', async () => {
+    const find = vi.fn().mockImplementation(async ({ collection }: { collection: string }) => {
+      if (collection === 'posts') {
+        throw new Error('must not query a virtual crowdinArticleDirectory path');
+      }
+      return { docs: [], totalDocs: 0 };
+    });
+
+    const payload = {
+      config: {
+        collections: [
+          {
+            slug: 'posts',
+            fields: [
+              localizedTextField,
+              {
+                name: 'crowdinArticleDirectory',
+                type: 'relationship',
+                relationTo: 'crowdin-article-directories',
+                virtual: true,
+              },
+            ],
+          },
+        ],
+        globals: [],
+      },
+      find,
+      findByID: vi.fn(),
+      update: vi.fn(),
+    } as unknown as Payload;
+
+    const result = await backfillArticleDirectoryPolymorphicLinks(payload);
+
+    expect(result).toEqual({ collectionDocumentsUpdated: 0, globalsUpdated: 0 });
+    expect(find).not.toHaveBeenCalledWith(
+      expect.objectContaining({
+        collection: 'posts',
+        where: { crowdinArticleDirectory: { not_equals: null } },
+      }),
+    );
+  });
+
   it('counts globals when findGlobal returns a linked crowdinArticleDirectory', async () => {
     const update = vi.fn().mockResolvedValue({});
     const findByID = vi.fn().mockResolvedValue({
