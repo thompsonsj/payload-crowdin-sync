@@ -65,7 +65,7 @@ All other supported fields are compiled into a single `fields.json` file per doc
 
 ## How the database is modified
 
-Three new collections are created.
+Plugin data stays in three collections. Documents in your own collections are not given extra stored fields.
 
 - `crowdin-collection-directories`
 - `crowdin-article-directories`
@@ -73,7 +73,7 @@ Three new collections are created.
 
 Each root `crowdin-article-directories` document links back to its Payload document, with the polymorphic `collectionDocument` field for collections or the `globalSlug` field for globals. Directories created by earlier versions may not have these links. The plugin only finds those if you set [`legacyArticleDirectoryLookup`](./README.md#legacyarticledirectorylookup) or run the backfill below.
 
-Enabled documents get a `crowdinArticleDirectory` relationship field. It isn't stored: the plugin looks up the matching `crowdin-article-directories` document when your document is read.
+Enabled documents get a `crowdinArticleDirectory` relationship field with `virtual: true`. The plugin looks up the matching `crowdin-article-directories` document when your document is read.
 
 ### Upgrading from older versions
 
@@ -86,7 +86,7 @@ const result = await backfillArticleDirectoryPolymorphicLinks(payload);
 // { collectionDocumentsUpdated: number, globalsUpdated: number }
 ```
 
-The backfill first copies links from any stored `crowdinArticleDirectory` values. It then links the remaining directories by `name` within their collection's directory. It skips directories whose document no longer exists, directories for collections or globals no longer in your config, and duplicates for a document that already has a linked directory. It is safe to run more than once.
+The backfill first copies links from any stored `crowdinArticleDirectory` values, if that field is still in the database. On current plugin versions it is virtual, so this step is skipped. It then links the remaining directories by `name` within their collection's directory. It skips directories whose document no longer exists, directories for collections or globals no longer in your config, and duplicates for a document that already has a linked directory. It is safe to run more than once.
 
 After the backfill, the stored `crowdinArticleDirectory` values are no longer needed, and you can leave `legacyArticleDirectoryLookup` off (the default).
 

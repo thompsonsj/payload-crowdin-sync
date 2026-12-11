@@ -22,6 +22,7 @@ const createCrowdinArticleDirectoryField = (
   type: 'relationship',
   relationTo: 'crowdin-article-directories',
   hasMany: false,
+  virtual: true,
   /*admin: {
     readOnly: true,
     disabled: true,
@@ -111,11 +112,14 @@ export const pluginCollectionOrGlobalFields = ({
     {
       name: syncFieldNames['current-locale'],
       type: 'checkbox',
+      virtual: true,
       access: {
         create: () => false,
         // update: () => false,
       },
       admin: {
+        // Payload sets virtual fields to readOnly unless this is false.
+        readOnly: false,
         description:
           'Sync translations for this locale from Crowdin on save draft (stores translations as drafts) or publish (publishes translations).',
         condition: (data) => syncFieldVisible(data),
@@ -132,11 +136,14 @@ export const pluginCollectionOrGlobalFields = ({
     {
       name: syncFieldNames['all-locales'],
       type: 'checkbox',
+      virtual: true,
       access: {
         create: () => false,
         // update: () => false,
       },
       admin: {
+        // Payload sets virtual fields to readOnly unless this is false.
+        readOnly: false,
         description:
           'Sync all translations from Crowdin on save draft (stores translations as drafts) or publish (publishes translations).',
         condition: (data) => syncFieldVisible(data),

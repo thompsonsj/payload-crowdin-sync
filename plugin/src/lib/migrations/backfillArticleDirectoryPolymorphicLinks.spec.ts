@@ -1,7 +1,15 @@
 import type { Field } from 'payload';
 import type { Payload } from 'payload';
+import { QueryError } from 'payload';
 import { backfillArticleDirectoryPolymorphicLinks } from './backfillArticleDirectoryPolymorphicLinks';
 import { createInMemoryPayload, type Row } from '../api/tests/in-memory-payload';
+
+const virtualCrowdinArticleDirectoryField: Field = {
+  name: 'crowdinArticleDirectory',
+  type: 'relationship',
+  relationTo: 'crowdin-article-directories',
+  virtual: true,
+};
 
 const localizedTextField: Field = {
   name: 'title',
@@ -61,6 +69,194 @@ describe('backfillArticleDirectoryPolymorphicLinks', () => {
         },
       }),
     );
+  });
+
+  it('does not query crowdinArticleDirectory when the field is virtual', async () => {
+    const find = vi.fn().mockImplementation(async ({ collection }: { collection: string }) => {
+      if (collection === 'posts') {
+        throw new Error('must not query a virtual crowdinArticleDirectory path');
+      }
+      return { docs: [], totalDocs: 0 };
+    });
+
+    const payload = {
+      config: {
+        collections: [
+          {
+            slug: 'posts',
+            fields: [localizedTextField, virtualCrowdinArticleDirectoryField],
+          },
+        ],
+        globals: [],
+      },
+      find,
+      findByID: vi.fn(),
+      update: vi.fn(),
+    } as unknown as Payload;
+
+    const result = await backfillArticleDirectoryPolymorphicLinks(payload);
+
+    expect(result).toEqual({ collectionDocumentsUpdated: 0, globalsUpdated: 0 });
+    expect(find).not.toHaveBeenCalledWith(
+      expect.objectContaining({
+        collection: 'posts',
+        where: { crowdinArticleDirectory: { not_equals: null } },
+      }),
+    );
+  });
+
+  it('does not query crowdinArticleDirectory when the virtual field is nested in tabs', async () => {
+    const find = vi.fn().mockImplementation(async ({ collection }: { collection: string }) => {
+      if (collection === 'posts') {
+        throw new Error('must not query a virtual crowdinArticleDirectory path');
+      }
+      return { docs: [], totalDocs: 0 };
+    });
+
+    const payload = {
+      config: {
+        collections: [
+          {
+            slug: 'posts',
+            fields: [
+              {
+                type: 'tabs',
+                tabs: [
+                  { label: 'Content', fields: [localizedTextField] },
+                  {
+                    label: 'Crowdin',
+                    fields: [virtualCrowdinArticleDirectoryField],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+        globals: [],
+      },
+      find,
+      findByID: vi.fn(),
+      update: vi.fn(),
+    } as unknown as Payload;
+
+    const result = await backfillArticleDirectoryPolymorphicLinks(payload);
+
+    expect(result).toEqual({ collectionDocumentsUpdated: 0, globalsUpdated: 0 });
+    expect(find).not.toHaveBeenCalledWith(
+      expect.objectContaining({
+        collection: 'posts',
+        where: { crowdinArticleDirectory: { not_equals: null } },
+      }),
+    );
+  });
+
+  it('uses flattenedFields when Payload has already flattened the config', async () => {
+    const find = vi.fn().mockImplementation(async ({ collection }: { collection: string }) => {
+      if (collection === 'posts') {
+        throw new Error('must not query a virtual crowdinArticleDirectory path');
+      }
+      return { docs: [], totalDocs: 0 };
+    });
+
+    const payload = {
+      config: {
+        collections: [
+          {
+            slug: 'posts',
+            fields: [localizedTextField],
+            flattenedFields: [localizedTextField, virtualCrowdinArticleDirectoryField],
+          },
+        ],
+        globals: [],
+      },
+      find,
+      findByID: vi.fn(),
+      update: vi.fn(),
+    } as unknown as Payload;
+
+    const result = await backfillArticleDirectoryPolymorphicLinks(payload);
+
+    expect(result).toEqual({ collectionDocumentsUpdated: 0, globalsUpdated: 0 });
+    expect(find).not.toHaveBeenCalledWith(
+      expect.objectContaining({
+        collection: 'posts',
+        where: { crowdinArticleDirectory: { not_equals: null } },
+      }),
+    );
+  });
+
+  it('skips the stored-id query when Payload rejects crowdinArticleDirectory as unqueryable', async () => {
+    const find = vi.fn().mockImplementation(async ({ collection }: { collection: string }) => {
+      if (collection === 'posts') {
+        throw new QueryError([{ path: 'crowdinArticleDirectory' }]);
+      }
+      return { docs: [], totalDocs: 0 };
+    });
+
+    const payload = {
+      config: {
+        collections: [{ slug: 'posts', fields: [localizedTextField] }],
+        globals: [],
+      },
+      find,
+      findByID: vi.fn(),
+      update: vi.fn(),
+    } as unknown as Payload;
+
+    await expect(backfillArticleDirectoryPolymorphicLinks(payload)).resolves.toEqual({
+      collectionDocumentsUpdated: 0,
+      globalsUpdated: 0,
+    });
+    expect(find).toHaveBeenCalledWith(
+      expect.objectContaining({
+        collection: 'posts',
+        where: { crowdinArticleDirectory: { not_equals: null } },
+      }),
+    );
+  });
+
+  it('skips the stored-id query when QueryError comes from another Payload copy', async () => {
+    const foreignQueryError = Object.assign(new Error('The following path cannot be queried: crowdinArticleDirectory'), {
+      name: 'QueryError',
+    });
+    const find = vi.fn().mockImplementation(async ({ collection }: { collection: string }) => {
+      if (collection === 'posts') {
+        throw foreignQueryError;
+      }
+      return { docs: [], totalDocs: 0 };
+    });
+
+    const payload = {
+      config: {
+        collections: [{ slug: 'posts', fields: [localizedTextField] }],
+        globals: [],
+      },
+      find,
+      findByID: vi.fn(),
+      update: vi.fn(),
+    } as unknown as Payload;
+
+    await expect(backfillArticleDirectoryPolymorphicLinks(payload)).resolves.toEqual({
+      collectionDocumentsUpdated: 0,
+      globalsUpdated: 0,
+    });
+  });
+
+  it('rethrows non-QueryError failures from the stored-id query', async () => {
+    const boom = new Error('mongo down');
+    const find = vi.fn().mockRejectedValue(boom);
+
+    const payload = {
+      config: {
+        collections: [{ slug: 'posts', fields: [localizedTextField] }],
+        globals: [],
+      },
+      find,
+      findByID: vi.fn(),
+      update: vi.fn(),
+    } as unknown as Payload;
+
+    await expect(backfillArticleDirectoryPolymorphicLinks(payload)).rejects.toBe(boom);
   });
 
   it('counts globals when findGlobal returns a linked crowdinArticleDirectory', async () => {
@@ -145,7 +341,10 @@ describe('backfillArticleDirectoryPolymorphicLinks for rows found by name', () =
     { id: 'cd-globals', collectionSlug: 'globals' },
   ];
 
-  const buildPayload = (collections: Record<string, Row[]>) =>
+  const buildPayload = (
+    collections: Record<string, Row[]>,
+    collectionFields: Field[] = [localizedTextField],
+  ) =>
     Object.assign(
       createInMemoryPayload({
         'crowdin-collection-directories': collectionDirectories,
@@ -153,7 +352,7 @@ describe('backfillArticleDirectoryPolymorphicLinks for rows found by name', () =
       }),
       {
         config: {
-          collections: [{ slug: 'posts', fields: [localizedTextField] }],
+          collections: [{ slug: 'posts', fields: collectionFields }],
           globals: [{ slug: 'nav', fields: [localizedTextField] }],
         },
         findGlobal: vi.fn().mockResolvedValue({}),
@@ -181,6 +380,32 @@ describe('backfillArticleDirectoryPolymorphicLinks for rows found by name', () =
       value: '5',
       relationTo: 'posts',
     });
+  });
+
+  it('still links by name when crowdinArticleDirectory is virtual', async () => {
+    const payload = buildPayload(
+      {
+        posts: [{ id: '5' }],
+        'crowdin-article-directories': [
+          { id: 'ad-post-5', name: '5', crowdinCollectionDirectory: 'cd-posts' },
+        ],
+      },
+      [localizedTextField, virtualCrowdinArticleDirectoryField],
+    );
+
+    const result = await backfillArticleDirectoryPolymorphicLinks(payload);
+
+    expect(result).toEqual({ collectionDocumentsUpdated: 1, globalsUpdated: 0 });
+    expect((await linkOf(payload, 'ad-post-5')).collectionDocument).toEqual({
+      value: '5',
+      relationTo: 'posts',
+    });
+    expect(payload.find).not.toHaveBeenCalledWith(
+      expect.objectContaining({
+        collection: 'posts',
+        where: { crowdinArticleDirectory: { not_equals: null } },
+      }),
+    );
   });
 
   it('rethrows errors other than not found when loading the document', async () => {

@@ -1,10 +1,65 @@
-import type { CollectionSlug, GlobalSlug, Payload, PayloadRequest } from 'payload';
+import type {
+  CollectionSlug,
+  Field,
+  GlobalSlug,
+  Payload,
+  PayloadRequest,
+} from 'payload';
+import { QueryError } from 'payload';
 import {
   ensureArticleDirectoryPolymorphicLink,
   findRootArticleDirectoryPolymorphic,
 } from '../api/helpers.js';
 import { containsLocalizedFields } from '../utilities/index.js';
 import type { CrowdinArticleDirectory } from '../payload-types.js';
+
+const fieldIsVirtualCrowdinArticleDirectory = (field: unknown): boolean => {
+  if (!field || typeof field !== 'object' || !('name' in field)) {
+    return false;
+  }
+  const named = field as { name?: string; virtual?: boolean | string };
+  return named.name === 'crowdinArticleDirectory' && Boolean(named.virtual);
+};
+
+const fieldsHaveVirtualCrowdinArticleDirectory = (fields: Field[]): boolean => {
+  for (const field of fields) {
+    if (fieldIsVirtualCrowdinArticleDirectory(field)) {
+      return true;
+    }
+    if (field.type === 'tabs') {
+      for (const tab of field.tabs) {
+        if (fieldsHaveVirtualCrowdinArticleDirectory(tab.fields)) {
+          return true;
+        }
+      }
+    } else if (field.type === 'blocks') {
+      for (const block of field.blocks) {
+        if (fieldsHaveVirtualCrowdinArticleDirectory(block.fields)) {
+          return true;
+        }
+      }
+    } else if ('fields' in field && Array.isArray(field.fields)) {
+      if (fieldsHaveVirtualCrowdinArticleDirectory(field.fields)) {
+        return true;
+      }
+    }
+  }
+  return false;
+};
+
+const crowdinArticleDirectoryIsVirtual = (collection: {
+  fields: Field[];
+  flattenedFields?: unknown[];
+}): boolean => {
+  if (collection.flattenedFields?.length) {
+    return collection.flattenedFields.some(fieldIsVirtualCrowdinArticleDirectory);
+  }
+  return fieldsHaveVirtualCrowdinArticleDirectory(collection.fields);
+};
+
+const isQueryError = (error: unknown): boolean =>
+  error instanceof QueryError ||
+  (error instanceof Error && error.name === 'QueryError');
 
 export type BackfillArticleDirectoryLinksResult = {
   collectionDocumentsUpdated: number;
@@ -49,23 +104,36 @@ export async function backfillArticleDirectoryPolymorphicLinks(
     }
 
     const slug = collection.slug as CollectionSlug;
+    if (crowdinArticleDirectoryIsVirtual(collection)) {
+      continue;
+    }
     let page = 1;
     const limit = 100;
 
     for (;;) {
-      const batch = await payload.find({
-        collection: slug,
-        where: {
-          crowdinArticleDirectory: {
-            not_equals: null,
+      let batch;
+      try {
+        batch = await payload.find({
+          collection: slug,
+          where: {
+            crowdinArticleDirectory: {
+              not_equals: null,
+            },
           },
-        },
-        depth: 0,
-        limit,
-        page,
-        req,
-        overrideAccess: true,
-      });
+          depth: 0,
+          limit,
+          page,
+          req,
+          overrideAccess: true,
+        });
+      } catch (error) {
+        // Payload rejects queries on virtual fields. Stop this collection's
+        // stored-id pass; the name-based pass later does not query this path.
+        if (isQueryError(error)) {
+          break;
+        }
+        throw error;
+      }
 
       if (batch.docs.length === 0) {
         break;

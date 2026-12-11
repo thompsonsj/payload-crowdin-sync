@@ -5,7 +5,7 @@ description: How the plugin's Crowdin collections link back to your localized co
 
 # How documents link to Crowdin directories
 
-The plugin keeps a record of every folder and file it creates on Crowdin, in three collections of its own. This page explains how those records link back to your collection documents and globals, how the plugin finds the right record for a document, and how earlier versions did it.
+The plugin keeps a record of every folder and file it creates on Crowdin, in three collections of its own. Plugin data stays there; your documents are not given extra stored fields. This page explains how those records link back to your collection documents and globals, how the plugin finds the right record for a document, and how earlier versions did it.
 
 ## The collections
 
@@ -52,7 +52,7 @@ A root directory records which document it belongs to in two ways:
 
 The direct link is the reliable one. Names repeat across collections: on SQL databases, post `5` and page `5` both have a directory named `5`. So a name only identifies a document together with its collection folder.
 
-Your documents never store anything. Enabled collections and globals get a `crowdinArticleDirectory` relationship field, but it is virtual: the plugin removes it before saving and looks the directory up whenever the document is read.
+Your documents never store anything. Enabled collections and globals get a `crowdinArticleDirectory` relationship field with `virtual: true`. The plugin looks the directory up whenever the document is read.
 
 ### Creating the directory
 
