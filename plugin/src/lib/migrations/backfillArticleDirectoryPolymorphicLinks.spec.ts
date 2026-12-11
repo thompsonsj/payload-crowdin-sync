@@ -341,7 +341,10 @@ describe('backfillArticleDirectoryPolymorphicLinks for rows found by name', () =
     { id: 'cd-globals', collectionSlug: 'globals' },
   ];
 
-  const buildPayload = (collections: Record<string, Row[]>) =>
+  const buildPayload = (
+    collections: Record<string, Row[]>,
+    collectionFields: Field[] = [localizedTextField],
+  ) =>
     Object.assign(
       createInMemoryPayload({
         'crowdin-collection-directories': collectionDirectories,
@@ -349,7 +352,7 @@ describe('backfillArticleDirectoryPolymorphicLinks for rows found by name', () =
       }),
       {
         config: {
-          collections: [{ slug: 'posts', fields: [localizedTextField] }],
+          collections: [{ slug: 'posts', fields: collectionFields }],
           globals: [{ slug: 'nav', fields: [localizedTextField] }],
         },
         findGlobal: vi.fn().mockResolvedValue({}),
@@ -380,18 +383,15 @@ describe('backfillArticleDirectoryPolymorphicLinks for rows found by name', () =
   });
 
   it('still links by name when crowdinArticleDirectory is virtual', async () => {
-    const payload = buildPayload({
-      posts: [{ id: '5' }],
-      'crowdin-article-directories': [
-        { id: 'ad-post-5', name: '5', crowdinCollectionDirectory: 'cd-posts' },
-      ],
-    });
-    payload.config.collections = [
+    const payload = buildPayload(
       {
-        slug: 'posts',
-        fields: [localizedTextField, virtualCrowdinArticleDirectoryField],
+        posts: [{ id: '5' }],
+        'crowdin-article-directories': [
+          { id: 'ad-post-5', name: '5', crowdinCollectionDirectory: 'cd-posts' },
+        ],
       },
-    ];
+      [localizedTextField, virtualCrowdinArticleDirectoryField],
+    );
 
     const result = await backfillArticleDirectoryPolymorphicLinks(payload);
 
