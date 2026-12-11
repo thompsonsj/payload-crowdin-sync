@@ -10,6 +10,8 @@ description: Nested Payload documents reorganised into compact HTML and JSON for
 
 A document can be arbitrarily deep. Groups, arrays, tabs, rows, and Lexical blocks nested inside rich text are all included. File count is kept down: one `fields.json` for text, one HTML file per rich text field, and a small folder per Lexical block. Fields that are not translatable stay in Payload.
 
+The plugin is in [maintenance mode](./repo/future.md): Payload 3 and Crowdin only. Other translation services are not planned.
+
 ## How it works
 
 1. **You save a document.** When you save a draft or publish, the plugin finds the document's localized fields in the source locale.
@@ -25,3 +27,4 @@ The walk that builds those files is not Crowdin-specific. [Packages](./repo/pack
 - [Check which fields are supported](./plugin/fields.md)
 - [See how documents map to Crowdin](./plugin/crowdin.md)
 - [Customise the Slate serializer](./plugin/serializer.md)
+- [Future of the plugin](./repo/future.md)

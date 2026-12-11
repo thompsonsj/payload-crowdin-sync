@@ -53,7 +53,9 @@ export default function Home(): ReactNode {
         <p className="margin-bottom--lg">
           Numbers, selects, dates, uploads, relationships, and fields you
           exclude stay in Payload. When translations are ready, they are
-          written back into the same nested structure.
+          written back into the same nested structure. The plugin is in{' '}
+          <Link to="/docs/repo/future">maintenance mode</Link>: Payload 3 and
+          Crowdin only.
         </p>
         <div className="margin-bottom--xl">
           <Link className="button button--primary button--lg margin-right--md" to="/docs/intro">

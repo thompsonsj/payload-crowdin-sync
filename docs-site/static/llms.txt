@@ -18,6 +18,7 @@
 
 ## Engineering / repo notes
 - /docs/repo
+- /docs/repo/future
 - /docs/repo/engineering
 - /docs/repo/planned-features
 

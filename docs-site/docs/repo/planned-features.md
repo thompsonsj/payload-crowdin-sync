@@ -1,6 +1,8 @@
 # Planned features
 
-Features that are planned but not finished, collected from GitHub issues, the docs site, the READMEs, and a todo list that used to live in `plugin/docs/development.md` (last updated 21 Dec 2023, removed in Sep 2025).
+The plugin is in [maintenance mode](./future.md). Entries below are a backlog, not a promise we will finish them.
+
+Features collected from GitHub issues, the docs site, the READMEs, and a todo list that used to live in `plugin/docs/development.md` (last updated 21 Dec 2023, removed in Sep 2025).
 
 Bugs are tracked in [GitHub issues](https://github.com/thompsonsj/payload-crowdin-sync/issues) and aren't listed here. Refactoring is tracked in [refactoring.md](./refactoring.md) and [refactoring-broad.md](./refactoring-broad.md).
 
@@ -96,7 +98,7 @@ Per-locale translation progress would need a Crowdin API call, for example trans
 
 **Goal:** support translation services other than Crowdin (for example Phrase or Lokalise) behind a shared interface.
 
-**Status:** Crowdin side is done. `payload-localization-adapters` owns `SourceWriter` / `TranslationReader`, `syncDocumentSource`, and `applyDocumentSlice`. The Crowdin plugin implements those contracts. Phrase and Lokalise plugins are not started; they should import that workspace library and `payload-localized-fields` from this repo, not `payload-crowdin-sync`. See [packages](./packages.md) and [refactoring.md](./refactoring.md#future-adapter-pattern).
+**Status:** not planned unless someone contributes a plugin and helps maintain it. The Crowdin side of the shared interface is done: `payload-localization-adapters` owns `SourceWriter` / `TranslationReader`, `syncDocumentSource`, and `applyDocumentSlice`, and the Crowdin plugin implements those contracts. A Phrase or Lokalise plugin would import that workspace library and `payload-localized-fields` from this repo, not `payload-crowdin-sync`. See [future of the plugin](./future.md), [packages](./packages.md) and [refactoring.md](./refactoring.md#future-adapter-pattern).
 
 ---
 
@@ -124,3 +126,4 @@ These were planned in the 2023 todo list or in issues, and have since been built
 ## Not planned
 
 - **Syncing `lexicalHTMLField` output:** by design, the plugin sends the Lexical field itself as HTML, with its own markers for block placement, rather than the generated HTML field ([#266](https://github.com/thompsonsj/payload-crowdin-sync/issues/266)).
+- **Phrase, Lokalise, or other TMS plugins from this repo:** the adapter contracts exist; we are not writing those plugins. See [future of the plugin](./future.md).

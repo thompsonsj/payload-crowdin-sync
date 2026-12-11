@@ -5,7 +5,7 @@ description: How document/, adapters/, and payload-crowdin-sync split field walk
 
 # Packages
 
-The repo publishes one npm package: `payload-crowdin-sync`. `document/` and `adapters/` stay as workspace libraries. Phrase and Lokalise plugins, when they exist here, should import those libraries locally and not depend on `payload-crowdin-sync`.
+The repo publishes one npm package: `payload-crowdin-sync`. `document/` and `adapters/` stay as workspace libraries. A second vendor plugin in this repo would import those libraries locally and must not depend on `payload-crowdin-sync`. We are not writing Phrase or Lokalise plugins; see [future of the plugin](./future.md).
 
 | Folder | Import name | Published | Job |
 | --- | --- | --- | --- |
@@ -26,17 +26,8 @@ flowchart TB
     adaptersPkg["payload-localization-adapters<br/>writer/reader + orchestration"]
   end
 
-  subgraph later["Later in this repo"]
-    phrasePkg["Phrase plugin"]
-    lokalisePkg["Lokalise plugin"]
-  end
-
   crowdinPkg --> adaptersPkg
   crowdinPkg --> documentPkg
-  phrasePkg --> adaptersPkg
-  phrasePkg --> documentPkg
-  lokalisePkg --> adaptersPkg
-  lokalisePkg --> documentPkg
   adaptersPkg --> documentPkg
 ```
 

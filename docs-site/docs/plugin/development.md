@@ -18,7 +18,7 @@ The repository is an [Nx](https://nx.dev) monorepo with these projects:
 
 - `plugin`: the `payload-crowdin-sync` package published to npm.
 - `document`: workspace library `payload-localized-fields` — Payload field walks used by the plugin and by other import/export plugins in this repo.
-- `adapters`: workspace library `payload-localization-adapters` — vendor-neutral `SourceWriter` / `TranslationReader` contracts. Phrase and Lokalise plugins in this monorepo will depend on it.
+- `adapters`: workspace library `payload-localization-adapters` — vendor-neutral `SourceWriter` / `TranslationReader` contracts. A second vendor plugin in this repo would depend on it; we are not writing one. See [future of the plugin](../repo/future.md).
 - `dev`: a Payload install that uses the plugin, for integration tests. Tests that need a different plugin config pass `pluginOptionsOverride` to `initPayloadInt`.
 - `docs-site`: this documentation site.
 - `tools`: build scripts (vendor workspace libraries into the plugin tarball, rewrite published entrypoints).

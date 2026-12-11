@@ -11,7 +11,7 @@ Notes for contributors and maintainers. To use the plugin, start with [getting s
 
 - [`plugin/`](https://github.com/thompsonsj/payload-crowdin-sync/tree/main/plugin): the `payload-crowdin-sync` package published to npm.
 - [`document/`](https://github.com/thompsonsj/payload-crowdin-sync/tree/main/document): workspace library `payload-localized-fields` — walk localized Payload fields for import, export, or translation plugins. Vendored into the plugin tarball; not published to npm.
-- [`adapters/`](https://github.com/thompsonsj/payload-crowdin-sync/tree/main/adapters): workspace library `payload-localization-adapters` — writer/reader contracts for a json/html document slice. Phrase and Lokalise plugins will live alongside this. Vendored into the plugin tarball; not published to npm.
+- [`adapters/`](https://github.com/thompsonsj/payload-crowdin-sync/tree/main/adapters): workspace library `payload-localization-adapters` — writer/reader contracts for a json/html document slice. A second vendor plugin in this repo would live alongside this. Vendored into the plugin tarball; not published to npm. See [future of the plugin](./future.md).
 - [`dev/`](https://github.com/thompsonsj/payload-crowdin-sync/tree/main/dev): Payload install used for integration tests.
 - [`docs-site/`](https://github.com/thompsonsj/payload-crowdin-sync/tree/main/docs-site): this documentation site, built with Docusaurus and published to GitHub Pages.
 - [`tools/`](https://github.com/thompsonsj/payload-crowdin-sync/tree/main/tools): scripts that vendor workspace libraries into the plugin tarball and rewrite published entrypoints.
@@ -56,6 +56,7 @@ npm run release
 
 ## Other notes
 
+- [Future of the plugin](./future.md) — maintenance mode, Crowdin only
 - [Packages](./packages.md) — field walk, writer/reader contracts, Crowdin plugin
 - [Engineering decisions](./engineering.md)
 - [Planned features](./planned-features.md)
