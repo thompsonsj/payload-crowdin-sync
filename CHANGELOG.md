@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.27.2](https://github.com/thompsonsj/payload-crowdin-sync/compare/source-v0.27.1...source-v0.27.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* **plugin:** use Payload virtual: true for Crowdin fields ([#420](https://github.com/thompsonsj/payload-crowdin-sync/issues/420)) ([96a1703](https://github.com/thompsonsj/payload-crowdin-sync/commit/96a1703fc362d95a4eafe8dfa093bd26c48c8beb))
+
 ## [0.27.1](https://github.com/thompsonsj/payload-crowdin-sync/compare/source-v0.27.0...source-v0.27.1) (2026-11-14)
 
 
