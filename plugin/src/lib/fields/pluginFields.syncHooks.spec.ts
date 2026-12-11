@@ -237,7 +237,7 @@ describe('pluginFields - sync translation hooks', () => {
         excludeLocales: ['fr_FR', 'es_ES'],
         syncTranslations: true,
       });
-      expect(siblingData.syncTranslations).toBeUndefined();
+      expect('syncTranslations' in siblingData).toBe(false);
     });
 
     it('uses the id of a populated article directory', async () => {
@@ -318,7 +318,7 @@ describe('pluginFields - sync translation hooks', () => {
       await beforeChange({ context, req: makeReq(), siblingData });
 
       expect(context).toEqual({});
-      expect(siblingData.syncTranslations).toBeUndefined();
+      expect('syncTranslations' in siblingData).toBe(false);
     });
 
     it('clears the checkbox when triggerAfterChange is false, without storing a sync request', async () => {
@@ -331,7 +331,7 @@ describe('pluginFields - sync translation hooks', () => {
       await beforeChange({ context, req: makeReq(), siblingData });
 
       expect(context).toEqual({ triggerAfterChange: false });
-      expect(siblingData.syncTranslations).toBeUndefined();
+      expect('syncTranslations' in siblingData).toBe(false);
     });
   });
 
@@ -353,7 +353,7 @@ describe('pluginFields - sync translation hooks', () => {
         draft: true,
         syncAllTranslations: true,
       });
-      expect(siblingData.syncAllTranslations).toBeUndefined();
+      expect('syncAllTranslations' in siblingData).toBe(false);
     });
 
     it('uses the id of a populated article directory', async () => {
@@ -380,7 +380,7 @@ describe('pluginFields - sync translation hooks', () => {
       await beforeChange({ context, req: makeReq(), siblingData });
 
       expect(context).toEqual({});
-      expect(siblingData.syncAllTranslations).toBeUndefined();
+      expect('syncAllTranslations' in siblingData).toBe(false);
     });
 
     it('clears the checkbox when triggerAfterChange is false, without storing a sync request', async () => {
@@ -393,7 +393,7 @@ describe('pluginFields - sync translation hooks', () => {
       await beforeChange({ context, req: makeReq(), siblingData });
 
       expect(context).toEqual({ triggerAfterChange: false });
-      expect(siblingData.syncAllTranslations).toBeUndefined();
+      expect('syncAllTranslations' in siblingData).toBe(false);
     });
   });
 

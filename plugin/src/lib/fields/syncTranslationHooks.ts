@@ -49,7 +49,7 @@ export const createSyncBeforeChangeHook =
   async ({ context, req, siblingData }) => {
     const fieldName = syncFieldNames[mode];
     const requested = siblingData[fieldName];
-    siblingData[fieldName] = undefined;
+    delete siblingData[fieldName];
     if (context.triggerAfterChange === false) {
       return;
     }
