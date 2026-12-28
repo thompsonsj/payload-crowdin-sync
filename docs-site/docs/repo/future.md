@@ -14,7 +14,9 @@ The plugin still does the job it was built for. Nested Payload documents, includ
 
 Nested groups, arrays, and Lexical blocks are a poor fit for a translation tool unless you rebuild them as files. That rebuild is what this repo is.
 
-Payload already localises natively, and now offers AI translate in the CMS. Most Payload sites do not also run Crowdin. The overlap is teams that already have translators, translation memory, and review, not a general Payload audience.
+Payload's open-source core already localises: you mark fields `localized: true` and store a value per locale. It does not translate those values. Payload markets AI translation as an Enterprise feature (their [enterprise AI](https://payloadcms.com/enterprise/enterprise-ai) page still says coming soon). Community plugins can call OpenAI or similar from the admin panel. Those fill locales in Payload. They are not Crowdin: no translation memory, no translator workflow, no review queue.
+
+Most Payload sites do not also run Crowdin. The overlap is teams that already have translators, translation memory, and review, not a general Payload audience.
 
 As of December 2026 the npm package has under 800 weekly downloads and no public dependents. The GitHub repo has 14 stars. Almost every commit is from the original author. That is a few production installs and CI, not a product that is about to take off.
 
