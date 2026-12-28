@@ -12,7 +12,7 @@ The plugin still does the job it was built for. Nested Payload documents, includ
 
 ## Why
 
-The plugin was written so [Teamtailor](https://www.teamtailor.com) could send Payload content to Crowdin. Nested groups, arrays, and Lexical blocks are a poor fit for a translation tool unless you rebuild them as files. That rebuild is what this repo is.
+Nested groups, arrays, and Lexical blocks are a poor fit for a translation tool unless you rebuild them as files. That rebuild is what this repo is.
 
 Payload already localises natively, and now offers AI translate in the CMS. Most Payload sites do not also run Crowdin. The overlap is teams that already have translators, translation memory, and review, not a general Payload audience.
 
