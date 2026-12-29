@@ -1,6 +1,6 @@
 # API layer refactoring plan
 
-This document describes the planned refactoring of `plugin/src/lib/api`. The goal is cleaner method boundaries, strong interfaces backing class properties, and a module layout that makes it straightforward to add adapters for other translation APIs (Phrase, Lokalise, etc.).
+This document describes the planned refactoring of `plugin/src/lib/api`. The goal is cleaner method boundaries, strong interfaces backing class properties, and a module layout that would make a second translation API (Phrase, Lokalise, etc.) straightforward to add. We are not writing those plugins; see [future of the plugin](./future.md).
 
 ## Context
 

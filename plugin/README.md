@@ -62,3 +62,6 @@ The plugin adds three collections (`crowdin-files`, `crowdin-article-directories
 - [Supported fields](https://thompsonsj.github.io/payload-crowdin-sync/plugin/fields)
 - [How documents map to Crowdin](https://thompsonsj.github.io/payload-crowdin-sync/plugin/crowdin)
 - [Slate serializer reference and demos](https://thompsonsj.github.io/slate-serializers-demo/)
+- [Future of the plugin](https://thompsonsj.github.io/payload-crowdin-sync/docs/repo/future)
+
+The plugin stays on Crowdin. Current releases follow the current Payload. Phrase, Lokalise, and other vendors are not planned unless someone contributes them.
