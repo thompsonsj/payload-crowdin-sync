@@ -56,7 +56,7 @@ npm run release
 
 ## Other notes
 
-- [Future of the plugin](./future.md) — maintenance mode, Crowdin only
+- [Future of the plugin](./future.md): Crowdin only, kept on the current Payload
 - [Packages](./packages.md) — field walk, writer/reader contracts, Crowdin plugin
 - [Engineering decisions](./engineering.md)
 - [Planned features](./planned-features.md)

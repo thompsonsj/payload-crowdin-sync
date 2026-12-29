@@ -64,4 +64,4 @@ The plugin adds three collections (`crowdin-files`, `crowdin-article-directories
 - [Slate serializer reference and demos](https://thompsonsj.github.io/slate-serializers-demo/)
 - [Future of the plugin](https://thompsonsj.github.io/payload-crowdin-sync/docs/repo/future)
 
-The plugin is in maintenance mode: Payload 3 and Crowdin only. Security and Payload 3 fixes continue. Phrase, Lokalise, and other vendors are not planned unless someone contributes them.
+The plugin stays on Crowdin. Current releases follow the current Payload. Phrase, Lokalise, and other vendors are not planned unless someone contributes them.

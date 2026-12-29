@@ -7,7 +7,7 @@ description: Add payload-crowdin-sync to Payload, upload nested documents as HTM
 
 Add the plugin to your Payload config. Saving a document uploads its localized fields to Crowdin as HTML and JSON. Tick a checkbox on the document when you want translations back.
 
-The plugin is in [maintenance mode](../repo/future.md): Payload 3 and Crowdin only.
+The plugin stays on [Crowdin and the current Payload](../repo/future.md).
 
 Table of contents:
 
@@ -490,4 +490,4 @@ If the document was never uploaded, or its Crowdin records are already gone, the
 - [Packages](../repo/packages.md)
 - [Future of the plugin](../repo/future.md)
 
-The plugin is in [maintenance mode](../repo/future.md). Unfinished ideas live in [planned features](../repo/planned-features.md); that list is not a roadmap we will finish.
+See [the future of the plugin](../repo/future.md). Unfinished ideas live in [planned features](../repo/planned-features.md); that list is not a roadmap we will finish.

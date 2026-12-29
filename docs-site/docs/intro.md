@@ -10,7 +10,7 @@ description: Nested Payload documents reorganised into compact HTML and JSON for
 
 A document can be arbitrarily deep. Groups, arrays, tabs, rows, and Lexical blocks nested inside rich text are all included. File count is kept down: one `fields.json` for text, one HTML file per rich text field, and a small folder per Lexical block. Fields that are not translatable stay in Payload.
 
-The plugin is in [maintenance mode](./repo/future.md): Payload 3 and Crowdin only. Other translation services are not planned.
+The plugin stays on [Crowdin and the current Payload](./repo/future.md). Other translation services are not planned.
 
 ## How it works
 

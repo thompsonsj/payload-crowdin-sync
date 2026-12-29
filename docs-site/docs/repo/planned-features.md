@@ -1,6 +1,6 @@
 # Planned features
 
-The plugin is in [maintenance mode](./future.md). Entries below are a backlog, not a promise we will finish them.
+See [the future of the plugin](./future.md). Entries below are a backlog, not a promise we will finish them.
 
 Features collected from GitHub issues, the docs site, the READMEs, and a todo list that used to live in `plugin/docs/development.md` (last updated 21 Dec 2023, removed in Sep 2025).
 
