@@ -64,8 +64,7 @@ Skip majors unless asked:
 
 - Nx 25
 - TypeScript 7
-- Payload majors (`payload`, `@payloadcms/*`)
-- Next majors (`next`, `eslint-config-next`)
+- Next majors (`next`, `eslint-config-next`) unless a Payload bump requires them
 - Babel 8
 - Docusaurus majors
 - GraphQL 17
@@ -77,7 +76,9 @@ Skip majors unless asked:
 - mermaid 13 (docs-site; `theme-mermaid` allows `>=11.6.0` but 13 is a major)
 - any other `Latest` that is not `Wanted` on this run — list them on the PR
 
-Payload 3.97 is same major as 3.93. Several packages are exact-pinned at `3.93.0`; leave the caret siblings aligned rather than mixing 3.97. Same for exact-pinned `next` / `eslint-config-next` 16.4.6 vs 16.5.x, `eslint` 10.15.0 vs 10.17.0, and `@typescript-eslint/*` 8.72.2 (peer conflict with `eslint-config-next` when jumping to 8.79).
+**Payload:** take current `Wanted` and Payload majors when the upgrade is straightforward. Pin `payload` and `@payloadcms/*` together (do not mix 3.93 with 3.97). Current plugin releases follow current Payload. A site that stays on Payload 3 stays on an older plugin version. If the next Payload major is not simple (tests fail, large API breaks), stop and say so on the PR. Do not freeze the plugin on Payload 3.
+
+Exact-pinned `next` / `eslint-config-next` 16.4.6 vs 16.5.x, `eslint` 10.15.0 vs 10.17.0, and `@typescript-eslint/*` 8.72.2 (8.79 failed peer resolution with `eslint-config-next`) stay aligned unless a Payload bump needs them.
 
 Do not run `npm audit fix --force`.
 
@@ -89,7 +90,7 @@ npm view nx version
 
 Inspect that release's migrations **before** generating them (`npm pack nx@<ver>` and read `package/migrations.json`, plus `@nx/eslint`, `@nx/js`, `@nx/workspace`). Only run `npx nx migrate <ver>` when you are taking it.
 
-**This tree (Nx 24.2.x, ESLint 10, `eslint-config-next` 16.4.x):** take same-major 24.x. 24.1 / 24.2 migrations were a no-op here except stripping the Nx guidelines block from `AGENTS.md` (keep the docs and dependency-maintenance pointers). Skip the leftover `finish-eslint-v10-migration.md` prompt: eslint is already 10 with flat configs, and `eslint-config-next` still registers `eslint-plugin-import` / `jsx-a11y` / `react`. Skip Nx **25** unless asked.
+**This tree (Nx 24.2.x, ESLint 10, `eslint-config-next` 16.4.x):** take same-major 24.x. 24.1 / 24.2 migrations were a no-op here except stripping the Nx guidelines block from `AGENTS.md` (keep the docs and dependency-maintenance pointers). Skip applying `tools/ai-migrations/@nx/eslint/24.2.1/finish-eslint-v10-migration.md`: eslint is already 10 with flat configs, and `eslint-config-next` still registers `eslint-plugin-import` / `jsx-a11y` / `react`. Still **commit** that prompt file. This repo already tracks `tools/ai-migrations/` from earlier Nx versions; do not leave the generated file untracked. Skip Nx **25** unless asked.
 
 Skip **without** running `npx nx migrate` when it is an Nx **major** and nobody asked for it, or published migrations are not safe for this tree.
 
