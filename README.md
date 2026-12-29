@@ -55,6 +55,8 @@ When translations are ready, tick **Sync all translations** on the document and 
 
 **Next: [read the documentation](https://thompsonsj.github.io/payload-crowdin-sync/)** for all options, supported fields and API endpoints.
 
+The plugin stays on [Crowdin and the current Payload](https://thompsonsj.github.io/payload-crowdin-sync/docs/repo/future). Other translation services are not planned unless someone contributes them.
+
 [npm](https://www.npmjs.com/package/payload-crowdin-sync) · [Changelog](plugin/CHANGELOG.md)
 
 ## Repository
